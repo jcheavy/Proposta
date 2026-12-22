@@ -26,9 +26,12 @@ public class SpringSecurityConfig {
 
         return http
                 .csrf(csrf -> csrf.disable())      
+                .headers(headers -> headers
+                        .frameOptions(frame -> frame.sameOrigin()))
                 .formLogin(form -> form.disable())
                 .httpBasic(httpBasic -> httpBasic.disable())
                 .authorizeHttpRequests(auth -> auth
+                		.requestMatchers("/h2-console/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/usuarios").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/auth").permitAll()
                      

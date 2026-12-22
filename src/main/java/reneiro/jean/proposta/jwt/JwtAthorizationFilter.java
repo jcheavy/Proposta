@@ -57,5 +57,10 @@ public class JwtAthorizationFilter extends OncePerRequestFilter{
 		authentication.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
 		SecurityContextHolder.getContext().setAuthentication(authentication);
 	}
+	
+	@Override
+	protected boolean shouldNotFilter(HttpServletRequest request) {
+	    return request.getServletPath().startsWith("/h2-console");
+	}
 
 }
